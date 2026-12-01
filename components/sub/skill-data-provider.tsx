@@ -1,5 +1,7 @@
 "use client";
 
+import type { ReactElement } from "react";
+
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { useInView } from "react-intersection-observer";
@@ -18,7 +20,7 @@ export const SkillDataProvider = ({
   width,
   height,
   index,
-}: SkillDataProviderProps) => {
+}: SkillDataProviderProps): ReactElement => {
   const { ref, inView } = useInView({
     triggerOnce: true,
   });
