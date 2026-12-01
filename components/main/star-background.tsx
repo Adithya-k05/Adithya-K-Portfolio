@@ -12,9 +12,17 @@ import type { Points as PointsType } from "three";
 
 export const StarBackground = (props: PointsInstancesProps) => {
   const ref = useRef<PointsType | null>(null);
-  const [sphere] = useState(() =>
-    random.inSphere(new Float32Array(5000), { radius: 1.2 }),
-  );
+  const [sphere] = useState(() => {
+    const positions = random.inSphere(new Float32Array(5001), {
+      radius: 1.2,
+    }) as Float32Array;
+    for (let i = 0; i < positions.length; i++) {
+      if (!Number.isFinite(positions[i])) {
+        positions[i] = 0;
+      }
+    }
+    return positions;
+  });
 
   useFrame((_state, delta) => {
     if (ref.current) {
@@ -28,7 +36,7 @@ export const StarBackground = (props: PointsInstancesProps) => {
       <Points
         ref={ref}
         stride={3}
-        positions={new Float32Array(sphere)}
+        positions={sphere}
         frustumCulled
         {...props}
       >
