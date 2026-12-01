@@ -2,59 +2,61 @@ import type { IconType } from "react-icons";
 import { FaCode } from "react-icons/fa";
 import { RxGithubLogo, RxLinkedinLogo } from "react-icons/rx";
 
-export type SkillItem = {
-  skill_name: string;
-  image: string;
-  width: number;
-  height: number;
-};
-
-export const BACKEND_SKILL: readonly SkillItem[] = [
-  { skill_name: "Java", image: "brands/java.svg", width: 72, height: 72 },
-  { skill_name: "Spring Boot", image: "brands/spring-boot.svg", width: 72, height: 72 },
-  { skill_name: "Spring MVC", image: "brands/spring-mvc.svg", width: 72, height: 72 },
-  { skill_name: "Spring Security", image: "brands/spring-security.svg", width: 72, height: 72 },
-  { skill_name: "Spring Data JPA", image: "brands/spring-data-jpa.svg", width: 72, height: 72 },
-  { skill_name: "Hibernate", image: "brands/hibernate.svg", width: 72, height: 72 },
-  { skill_name: "REST APIs", image: "brands/rest-apis.svg", width: 72, height: 72 },
-  { skill_name: "Python", image: "brands/python.png", width: 72, height: 72 },
-] as const;
-
-export const FRONTEND_SKILL: readonly SkillItem[] = [
-  { skill_name: "HTML5", image: "html.svg", width: 80, height: 80 },
-  { skill_name: "CSS3", image: "css.svg", width: 80, height: 80 },
-  { skill_name: "JavaScript", image: "js.svg", width: 65, height: 65 },
-  { skill_name: "React.js", image: "react.svg", width: 80, height: 80 },
-] as const;
-
-export const DATABASE_AI_SKILL: readonly SkillItem[] = [
-  { skill_name: "MySQL", image: "mysql.svg", width: 70, height: 70 },
-  { skill_name: "PostgreSQL", image: "postgresql.svg", width: 70, height: 70 },
-  { skill_name: "Oracle", image: "brands/oracle.svg", width: 72, height: 72 },
-  { skill_name: "SQL", image: "brands/sql.svg", width: 72, height: 72 },
-  { skill_name: "Spring AI", image: "brands/spring-ai.svg", width: 72, height: 72 },
-  { skill_name: "Ollama", image: "brands/ollama.svg", width: 72, height: 72 },
-] as const;
-
-export const DEVOPS_TOOLS_SKILL: readonly SkillItem[] = [
-  { skill_name: "Git", image: "brands/git.svg", width: 72, height: 72 },
-  { skill_name: "GitHub", image: "brands/github.svg", width: 72, height: 72 },
-  { skill_name: "Docker", image: "docker.svg", width: 70, height: 70 },
-  { skill_name: "Maven", image: "brands/maven.svg", width: 72, height: 72 },
-  { skill_name: "Gradle", image: "brands/gradle.svg", width: 72, height: 72 },
-  { skill_name: "Postman", image: "brands/postman.svg", width: 72, height: 72 },
-  { skill_name: "IntelliJ IDEA", image: "brands/intellij.svg", width: 72, height: 72 },
-  { skill_name: "VS Code", image: "brands/vscode.svg", width: 72, height: 72 },
-  { skill_name: "OpenAI Codex", image: "brands/openai-codex.svg", width: 72, height: 72 },
-  { skill_name: "Google Antigravity", image: "brands/google-antigravity.svg", width: 72, height: 72 },
-  { skill_name: "ChatGPT", image: "brands/chatgpt.svg", width: 72, height: 72 },
-  { skill_name: "Claude", image: "brands/claude.svg", width: 72, height: 72 },
-  { skill_name: "Gemini", image: "brands/gemini.svg", width: 72, height: 72 },
+export const SKILL_ROWS = [
+  [
+    { name: "Java", image: "brands/java.svg" },
+    { name: "Spring Boot", image: "brands/spring-boot.svg" },
+    { name: "Spring MVC", image: "brands/spring-mvc.svg" },
+    { name: "Spring Security", image: "brands/spring-security.svg" },
+    { name: "Spring Data JPA", image: "brands/spring-data-jpa.svg" },
+    { name: "Hibernate", image: "brands/hibernate.svg" },
+    { name: "REST APIs", image: "brands/rest-apis.svg" },
+    { name: "Python", image: "brands/python.png" },
+    { name: "HTML5", image: "html.svg" },
+    { name: "CSS3", image: "css.svg" },
+  ],
+  [
+    { name: "JavaScript", image: "js.svg" },
+    { name: "React.js", image: "react.svg" },
+    { name: "MySQL", image: "mysql.svg" },
+    { name: "PostgreSQL", image: "postgresql.svg" },
+    { name: "Oracle", image: "brands/oracle.svg" },
+    { name: "SQL", image: "brands/sql.svg" },
+    { name: "Spring AI", image: "brands/spring-ai.svg" },
+    { name: "Ollama", image: "brands/ollama.svg" },
+  ],
+  [
+    { name: "Git", image: "brands/git.svg" },
+    { name: "GitHub", image: "brands/github.svg" },
+    { name: "Docker", image: "docker.svg" },
+    { name: "Maven", image: "brands/maven.svg" },
+    { name: "Gradle", image: "brands/gradle.svg" },
+    { name: "Postman", image: "brands/postman.svg" },
+  ],
+  [
+    { name: "IntelliJ IDEA", image: "brands/intellij.svg" },
+    { name: "VS Code", image: "brands/vscode.svg" },
+    { name: "OpenAI Codex", image: "brands/openai-codex.svg" },
+    { name: "Google Antigravity", image: "brands/google-antigravity.svg" },
+  ],
+  [
+    { name: "ChatGPT", image: "brands/chatgpt.svg" },
+    { name: "Claude", image: "brands/claude.svg" },
+    { name: "Gemini", image: "brands/gemini.svg" },
+  ],
 ] as const;
 
 export const SOCIALS = [
-  { name: "GitHub", icon: RxGithubLogo, link: "https://github.com/Adithya-k05" },
-  { name: "LinkedIn", icon: RxLinkedinLogo, link: "https://www.linkedin.com/in/adithya-k-dev" },
+  {
+    name: "GitHub",
+    icon: RxGithubLogo,
+    link: "https://github.com/Adithya-k05",
+  },
+  {
+    name: "LinkedIn",
+    icon: RxLinkedinLogo,
+    link: "https://www.linkedin.com/in/adithya-k-dev",
+  },
 ] as const;
 
 export type ProjectItem = {

@@ -1,61 +1,39 @@
 "use client";
 
 import type { ReactElement } from "react";
-
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import { useInView } from "react-intersection-observer";
 
 type SkillDataProviderProps = {
   src: string;
   name: string;
-  width: number;
-  height: number;
   index: number;
 };
 
-export const SkillDataProvider = ({
-  src,
-  name,
-  width,
-  height,
-  index,
-}: SkillDataProviderProps): ReactElement => {
-  const { ref, inView } = useInView({
-    triggerOnce: true,
-  });
-
-  const imageVariants = {
-    hidden: { opacity: 0 },
-    visible: { opacity: 1 },
-  };
-
-  const animationDelay = 0.1;
+export const SkillDataProvider = ({ src, name, index }: SkillDataProviderProps): ReactElement => {
+  const { ref, inView } = useInView({ triggerOnce: true });
+  const reduced = useReducedMotion();
 
   return (
-    <motion.div
+    <motion.li
       ref={ref}
-      initial="hidden"
-      variants={imageVariants}
-      animate={inView ? "visible" : "hidden"}
-      custom={index}
-      transition={{ delay: index * animationDelay }}
-      className="group relative flex items-center justify-center"
-      title={name}
-      aria-label={name}
-      role="img"
+      initial={reduced ? false : { opacity: 0 }}
+      animate={{ opacity: inView || reduced ? 1 : 0 }}
+      transition={{ duration: reduced ? 0 : 0.35, delay: reduced ? 0 : index * 0.1 }}
+      tabIndex={0}
+      className="group relative flex h-12 w-12 shrink-0 items-center justify-center rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-400 sm:h-16 sm:w-16 lg:h-20 lg:w-20"
     >
       <Image
         src={`/skills/${src}`}
-        width={width}
-        height={height}
         alt={name}
-        className="object-contain transition-transform duration-200 group-hover:scale-105"
+        width={80}
+        height={80}
+        className="h-full w-full object-contain motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:scale-110 motion-safe:group-focus-visible:scale-110"
       />
-
-      <span className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border border-[#7042f88b] bg-[#030014]/95 px-2.5 py-1 text-xs font-medium text-gray-200 opacity-0 shadow-lg transition-opacity duration-200 group-hover:opacity-100 z-30">
+      <span aria-hidden="true" className="pointer-events-none absolute bottom-full z-20 mb-1 whitespace-nowrap rounded bg-[#100825] px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
         {name}
       </span>
-    </motion.div>
+    </motion.li>
   );
 };
