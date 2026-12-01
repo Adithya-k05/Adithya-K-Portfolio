@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+    <defs>
+      <linearGradient id="jvCup" x1="28" y1="54" x2="92" y2="102" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#FB923C"/>
+        <stop offset="100%" stop-color="#EA580C"/>
+      </linearGradient>
+    </defs>
+    <path d="M46 42 C40 32 54 24 48 14" stroke="#60A5FA" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M64 42 C58 30 72 22 66 12" stroke="#93C5FD" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M82 44 C77 35 88 28 83 18" stroke="#60A5FA" stroke-width="5" stroke-linecap="round"/>
+    <path d="M30 54 H88 V76 C88 92 75 102 59 102 C43 102 30 92 30 76 Z" fill="url(#jvCup)"/>
+    <path d="M88 60 H98 C105 60 110 65 110 72 C110 79 105 84 98 84 H88" stroke="#FB923C" stroke-width="6" stroke-linecap="round"/>
+    <ellipse cx="61" cy="111" rx="42" ry="6.5" fill="#38BDF8" fill-opacity="0.85"/>
+  </svg>

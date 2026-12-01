@@ -2,12 +2,11 @@
 
 ## Supported Versions
 
-This project is maintained on the default branch. Please use the latest commit when reporting issues.
+This project is maintained on the `main` branch. Please use the latest commit when reporting issues.
 
 ## Reporting a Vulnerability
 
-Report security vulnerabilities privately to <sanidhyyy@gmail.com>.
+Report security vulnerabilities privately to <kadithya1905@gmail.com>.
 Please do not open a public GitHub issue for security reports.
 
-Reports will be reviewed as soon as possible. If a report is accepted, we will work on a fix.
-If it is declined, we will explain why.
+Reports will be reviewed promptly. Once verified, a fix will be prepared and disclosed responsibly.

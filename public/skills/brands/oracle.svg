@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+    <defs>
+      <linearGradient id="ora" x1="20" y1="20" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#F87171"/>
+        <stop offset="100%" stop-color="#DC2626"/>
+      </linearGradient>
+    </defs>
+    <polygon points="64,16 108,42 108,86 64,112 20,86 20,42" fill="#EF4444" fill-opacity="0.18" stroke="url(#ora)" stroke-width="6" stroke-linejoin="round"/>
+    <circle cx="64" cy="64" r="22" stroke="#FCA5A5" stroke-width="5.5"/>
+    <circle cx="64" cy="64" r="8" fill="#EF4444"/>
+  </svg>

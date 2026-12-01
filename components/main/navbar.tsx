@@ -25,7 +25,7 @@ export const Navbar = () => {
             draggable={false}
             className="cursor-pointer"
           />
-          <div className="hidden md:flex md:selffont-bold ml-[10px] text-gray-300">John Doe</div>
+          <div className="hidden md:flex md:selffont-bold ml-[10px] text-gray-300">Adithya K</div>
         </Link>
 
         {/* Web Navbar */}
@@ -41,14 +41,14 @@ export const Navbar = () => {
               </Link>
             ))}
 
-            {/* Source Code */}
+            {/* My GitHub */}
             <Link
               href={LINKS.sourceCode}
               target="_blank"
               rel="noreferrer noopener"
               className="cursor-pointer hover:text-[rgb(112,66,248)] transition"
             >
-              Source Code
+              My GitHub
             </Link>
           </div>
         </div>
@@ -60,9 +60,10 @@ export const Navbar = () => {
               href={link}
               target="_blank"
               rel="noreferrer noopener"
+              aria-label={name}
               key={name}
             >
-              <Icon className="h-6 w-6 text-white" />
+              <Icon className="h-6 w-6 text-white hover:text-purple-400 transition" />
             </Link>
           ))}
         </div>
@@ -71,6 +72,7 @@ export const Navbar = () => {
         <button
           className="md:hidden text-white focus:outline-none text-4xl"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          aria-label="Toggle navigation menu"
         >
           ☰
         </button>
@@ -98,7 +100,7 @@ export const Navbar = () => {
               className="cursor-pointer hover:text-[rgb(112,66,248)] transition text-center"
               onClick={() => setIsMobileMenuOpen(false)}
             >
-              Source Code
+              My GitHub
             </Link>
           </div>
 
@@ -109,6 +111,7 @@ export const Navbar = () => {
                 href={link}
                 target="_blank"
                 rel="noreferrer noopener"
+                aria-label={name}
                 key={name}
               >
                 <Icon className="h-8 w-8 text-white" />

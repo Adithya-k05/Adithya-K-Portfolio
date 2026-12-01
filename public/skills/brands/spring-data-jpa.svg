@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+    <defs>
+      <linearGradient id="sdj" x1="24" y1="20" x2="104" y2="108" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#86EFAC"/>
+        <stop offset="100%" stop-color="#15803D"/>
+      </linearGradient>
+    </defs>
+    <ellipse cx="64" cy="32" rx="38" ry="13" fill="#22C55E" fill-opacity="0.3" stroke="url(#sdj)" stroke-width="5"/>
+    <path d="M26 32 V92 C26 99.2 43 105 64 105 C85 105 102 99.2 102 92 V32" stroke="url(#sdj)" stroke-width="5"/>
+    <path d="M26 54 C26 61.2 43 67 64 67 C85 67 102 61.2 102 54" stroke="#86EFAC" stroke-width="4.5"/>
+    <path d="M26 74 C26 81.2 43 87 64 87 C85 87 102 81.2 102 74" stroke="#4ADE80" stroke-width="4.5"/>
+  </svg>
