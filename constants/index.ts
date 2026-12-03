@@ -134,6 +134,8 @@ export const FOOTER_DATA: readonly FooterColumn[] = [
       { name: "About Me", icon: null, link: "#about-me" },
       { name: "Skills", icon: null, link: "#skills" },
       { name: "Projects", icon: null, link: "#projects" },
+      { name: "Open Source", icon: null, link: "#open-source" },
+      { name: "Developer Activity", icon: null, link: "#activity" },
     ],
   },
   {

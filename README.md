@@ -4,11 +4,22 @@ Personal software developer portfolio built with Next.js, React, TypeScript, Tai
 
 ## Features
 
-- **Hero & Downloadable Resume**: Space-themed intro with animated backdrop, project navigation, and sanitized resume download.
+- **Hero & Downloadable Resume**: Space-themed intro with custom AK branding, Open-to-Work availability cue, scroll-down indicator, and sanitized resume download.
 - **Technical Skills (5 Responsive Rows)**: 31 technologies arranged in a tapered 10 / 8 / 6 / 4 / 3 responsive grid with keyboard focus states, tooltips, and `prefers-reduced-motion` support.
 - **Security Showcase**: Interactive hover padlock highlight paired with security-by-design messaging.
-- **Featured Project & Open Source**: Detailed showcase for *API Defense Intelligence* and Elasticsearch PR [#167827](https://github.com/elastic/elasticsearch/pull/167827).
+- **Featured Project & Architecture**: Expandable overview, verified Spring Security & ThreatDetector architecture diagram, and keyboard-accessible screenshot preview modal for *API Defense Intelligence*.
+- **Open Source & Live Developer Activity**: Real-time cached GitHub PR status for Elasticsearch PR [#167827](https://github.com/elastic/elasticsearch/pull/167827), plus live GitHub contribution heatmap and LeetCode problem-solving statistics.
 - **3D Starfield**: Continuous WebGL starfield rendered via Three.js and React Three Fiber.
+
+## Environment Configuration (Optional)
+
+Server API routes (`/api/github/pr`, `/api/activity/github`, `/api/activity/leetcode`) work without credentials and cache responses cleanly. To raise GitHub API rate limits on a server deployment, copy `.env.example` to `.env.local` and set:
+
+\`\`\`env
+GITHUB_TOKEN=your_read_only_token
+\`\`\`
+
+Never expose `GITHUB_TOKEN` to client components or commit `.env.local`.
 
 ## Development & Validation
 

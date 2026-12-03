@@ -1,3 +1,4 @@
+import { DeveloperActivity } from "@/components/main/developer-activity";
 import { Encryption } from "@/components/main/encryption";
 import { Hero } from "@/components/main/hero";
 import { OpenSource } from "@/components/main/open-source";
@@ -13,6 +14,7 @@ export default function Home() {
         <Encryption />
         <Projects />
         <OpenSource />
+        <DeveloperActivity />
       </div>
     </main>
   );
