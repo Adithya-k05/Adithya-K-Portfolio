@@ -8,7 +8,8 @@ import {
   DocumentTextIcon,
   XMarkIcon,
 } from "@heroicons/react/24/outline";
-import { useReducedMotion } from "framer-motion";
+
+import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 interface ResumePreviewModalProps {
   isOpen: boolean;
@@ -26,7 +27,7 @@ export const ResumePreviewModal = ({
   resumeUrl = "/Adithya_K_General_Resume_V9.pdf",
   downloadFileName = "Adithya_K_Resume.pdf",
 }: ResumePreviewModalProps) => {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = usePrefersReducedMotion();
   const [forceFallback, setForceFallback] = useState(false);
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);

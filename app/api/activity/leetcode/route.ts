@@ -85,6 +85,7 @@ export async function GET() {
         query: LEETCODE_QUERY,
         variables: { username: LEETCODE_USERNAME },
       }),
+      signal: AbortSignal.timeout(8000),
       next: { revalidate: 1800 },
     });
 

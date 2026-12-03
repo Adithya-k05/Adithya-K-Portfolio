@@ -1,14 +1,14 @@
-'use client';
+"use client";
 import { type MouseEvent, useState } from "react";
-import { useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 
 import { LINKS, NAV_LINKS, SOCIALS } from "@/constants";
+import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 export const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = usePrefersReducedMotion();
 
   const handleHashClick = (
     event: MouseEvent<HTMLAnchorElement>,
@@ -37,11 +37,11 @@ export const Navbar = () => {
   };
 
   return (
-    <div className="w-full h-[65px] fixed top-0 shadow-lg shadow-[#2A0E61]/50 bg-[#03001427] backdrop-blur-md z-50 px-10">
+    <div className="w-full h-[65px] fixed top-0 shadow-lg shadow-[#2A0E61]/50 bg-[#03001427] backdrop-blur-md z-50 px-4 sm:px-10">
       {/* Navbar Container */}
-      <div className="w-full h-full flex items-center justify-between m-auto px-[10px]">
+      <div className="w-full h-full flex items-center justify-between m-auto px-[6px] sm:px-[10px]">
         {/* Logo + Name */}
-        <Link
+        <a
           href="#about-me"
           onClick={(event) => handleHashClick(event, "#about-me")}
           className="flex items-center gap-2.5 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-400"
@@ -58,20 +58,20 @@ export const Navbar = () => {
           <span className="hidden md:inline-block font-semibold tracking-tight text-gray-200 whitespace-nowrap">
             Adithya K
           </span>
-        </Link>
+        </a>
 
         {/* Web Navbar */}
         <div className="hidden md:flex w-auto max-w-[580px] h-full flex-row items-center justify-center md:mx-4">
           <div className="flex items-center justify-between gap-5 lg:gap-7 w-full h-auto border border-[rgba(112,66,248,0.38)] bg-[rgba(3,0,20,0.37)] px-6 py-[10px] rounded-full text-gray-200 text-sm lg:text-base whitespace-nowrap">
             {NAV_LINKS.map((link) => (
-              <Link
+              <a
                 key={link.title}
                 href={link.link}
                 onClick={(event) => handleHashClick(event, link.link)}
                 className="cursor-pointer hover:text-[rgb(112,66,248)] transition"
               >
                 {link.title}
-              </Link>
+              </a>
             ))}
 
             {/* My GitHub */}
@@ -123,14 +123,14 @@ export const Navbar = () => {
           {/* Links */}
           <div className="flex flex-col items-center gap-4">
             {NAV_LINKS.map((link) => (
-              <Link
+              <a
                 key={link.title}
                 href={link.link}
                 className="cursor-pointer hover:text-[rgb(112,66,248)] transition text-center"
                 onClick={(event) => handleHashClick(event, link.link)}
               >
                 {link.title}
-              </Link>
+              </a>
             ))}
             <Link
               href={LINKS.sourceCode}

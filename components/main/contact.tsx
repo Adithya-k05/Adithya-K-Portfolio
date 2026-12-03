@@ -8,10 +8,12 @@ import {
   MapPinIcon,
   PaperAirplaneIcon,
 } from "@heroicons/react/24/outline";
-import { motion, useReducedMotion } from "framer-motion";
+import { m } from "framer-motion";
 import Link from "next/link";
 import { FaCode } from "react-icons/fa";
 import { RxGithubLogo, RxLinkedinLogo } from "react-icons/rx";
+
+import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 const CONTACT_EMAIL = "kadithya1905@gmail.com";
 
@@ -95,7 +97,7 @@ function validateForm(values: FormValues): FormErrors {
 }
 
 export const Contact = () => {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = usePrefersReducedMotion();
   const baseId = useId();
 
   const [copyState, setCopyState] = useState<"idle" | "copied" | "error">("idle");
@@ -195,17 +197,20 @@ export const Contact = () => {
 
       <div className="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         {/* Left Column — Contact Information */}
-        <motion.div
+        <m.div
           {...cardMotion}
-          className="lg:col-span-5 flex flex-col justify-between rounded-xl border border-[#2A0E61] bg-[#0c0622]/75 backdrop-blur-sm p-6 sm:p-8 shadow-lg hover:border-purple-500/70 transition-colors duration-300"
+          className="lg:col-span-5 flex flex-col justify-between rounded-xl border border-[#2A0E61] bg-[#0c0622]/92 p-6 sm:p-8 shadow-lg hover:border-purple-500/70 transition-colors duration-300"
         >
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-950/40 px-3 py-1.5">
+            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-950/60 px-3 py-1.5">
               <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
-                {!prefersReducedMotion && (
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                )}
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
+                <span
+                  className={`relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)] ${
+                    prefersReducedMotion
+                      ? ""
+                      : "motion-safe:animate-[pulse_3s_ease-in-out_infinite]"
+                  }`}
+                />
               </span>
               <span className="text-xs font-medium text-emerald-200">
                 Open to Opportunities
@@ -300,12 +305,12 @@ export const Contact = () => {
               ))}
             </div>
           </div>
-        </motion.div>
+        </m.div>
 
         {/* Right Column — Send a Message Form */}
-        <motion.div
+        <m.div
           {...cardMotion}
-          className="lg:col-span-7 flex flex-col justify-between rounded-xl border border-[#2A0E61] bg-[#0c0622]/75 backdrop-blur-sm p-6 sm:p-8 shadow-lg hover:border-purple-500/70 transition-colors duration-300"
+          className="lg:col-span-7 flex flex-col justify-between rounded-xl border border-[#2A0E61] bg-[#0c0622]/92 p-6 sm:p-8 shadow-lg hover:border-purple-500/70 transition-colors duration-300"
         >
           <div>
             <h2 className="text-xl sm:text-2xl font-semibold text-white">
@@ -494,7 +499,7 @@ export const Contact = () => {
               )}
             </form>
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

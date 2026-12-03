@@ -26,7 +26,21 @@ export const Footer = () => {
                   );
                 }
 
+                const isHash = link.startsWith("#");
                 const isExternal = link.startsWith("http");
+                if (isHash) {
+                  return (
+                    <a
+                      key={`${column.title}-${name}`}
+                      href={link}
+                      className="flex flex-row items-center my-[15px] hover:text-purple-400 transition-colors"
+                    >
+                      {Icon && <Icon />}
+                      <span className="text-[15px] ml-[6px]">{name}</span>
+                    </a>
+                  );
+                }
+
                 return (
                   <Link
                     key={`${column.title}-${name}`}

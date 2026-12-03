@@ -114,6 +114,7 @@ export async function GET() {
         "User-Agent": "Adithya-K-Portfolio",
         Accept: "text/html",
       },
+      signal: AbortSignal.timeout(8000),
       next: { revalidate: 1800 },
     })
       .then(async (res) => (res.ok ? res.text() : null))

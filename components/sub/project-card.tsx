@@ -8,12 +8,13 @@ import {
   CodeBracketIcon,
   XMarkIcon,
 } from "@heroicons/react/24/outline";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 
 import { ProjectArchitecture } from "@/components/sub/project-architecture";
 import type { ProjectItem } from "@/constants";
+import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 type ProjectCardProps = Omit<ProjectItem, "image"> & {
   src: string;
@@ -34,7 +35,7 @@ export const ProjectCard = ({
 }: ProjectCardProps) => {
   const [isExpanded, setIsExpanded] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = usePrefersReducedMotion();
 
   const detailsId = useId();
   const modalTitleId = useId();
@@ -58,25 +59,29 @@ export const ProjectCard = ({
     };
 
     document.addEventListener("keydown", onKeyDown);
+    const html = document.documentElement;
+    html.dataset.scrollLocked = "true";
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
     return () => {
       document.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = prevOverflow;
+      delete html.dataset.scrollLocked;
       triggerEl?.focus();
     };
   }, [isModalOpen]);
 
   return (
     <>
-      <article className="relative w-full max-w-4xl flex flex-col overflow-hidden rounded-xl shadow-lg border border-[#2A0E61] bg-[#0c0622]/70 backdrop-blur-sm hover:border-purple-500/70 transition-all duration-300 z-20">
+      <article className="relative w-full max-w-4xl flex flex-col overflow-hidden rounded-xl shadow-lg border border-[#2A0E61] bg-[#0c0622]/92 hover:border-purple-500/70 transition-colors duration-300 z-20">
         <div className="relative group overflow-hidden border-b border-[#2A0E61]/80 bg-[#050114]">
           <Image
             src={src}
             alt={`${title} application screenshot`}
             width={1200}
             height={675}
+            sizes="(max-width: 896px) 100vw, 896px"
             className="w-full h-auto object-contain"
           />
           <button
@@ -84,7 +89,7 @@ export const ProjectCard = ({
             type="button"
             onClick={() => setIsModalOpen(true)}
             aria-label={`Preview full ${title} screenshot`}
-            className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-lg border border-[#7042f88b] bg-[#030014]/85 px-3 py-1.5 text-xs font-medium text-gray-100 backdrop-blur-md hover:border-purple-400 hover:bg-[#14083b] transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-400"
+            className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-lg border border-[#7042f88b] bg-[#030014]/92 px-3 py-1.5 text-xs font-medium text-gray-100 hover:border-purple-400 hover:bg-[#14083b] transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-400"
           >
             <ArrowsPointingOutIcon className="h-4 w-4 text-purple-300" aria-hidden="true" />
             <span>View Project Screenshot</span>
@@ -153,7 +158,7 @@ export const ProjectCard = ({
 
           <AnimatePresence initial={false}>
             {isExpanded && hasDetails && (
-              <motion.div
+              <m.div
                 id={detailsId}
                 initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, height: 0 }}
                 animate={{ opacity: 1, height: "auto" }}
@@ -220,7 +225,7 @@ export const ProjectCard = ({
 
                   {hasArchitecture && <ProjectArchitecture />}
                 </div>
-              </motion.div>
+              </m.div>
             )}
           </AnimatePresence>
         </div>

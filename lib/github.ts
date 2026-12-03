@@ -30,6 +30,7 @@ export async function fetchGitHubJson<T>(
   try {
     const res = await fetch(url, {
       headers: buildGitHubHeaders(),
+      signal: AbortSignal.timeout(8000),
       next: { revalidate: revalidateSeconds },
     });
 

@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { ArrowTopRightOnSquareIcon } from "@heroicons/react/24/outline";
-import { motion, useReducedMotion } from "framer-motion";
+import { m } from "framer-motion";
 import Link from "next/link";
 import { FaCode } from "react-icons/fa";
 import { RxGithubLogo } from "react-icons/rx";
@@ -12,6 +12,7 @@ import type {
   GitHubActivityPayload,
 } from "@/app/api/activity/github/route";
 import type { LeetCodeActivityPayload } from "@/app/api/activity/leetcode/route";
+import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 const LEVEL_COLORS: Record<0 | 1 | 2 | 3 | 4, string> = {
   0: "bg-[#0d0624]/85 border-[#2e1568]/60",
@@ -53,7 +54,7 @@ function formatCheckedTime(iso: string | undefined): string | null {
 }
 
 export const DeveloperActivity = () => {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = usePrefersReducedMotion();
   const [github, setGithub] = useState<GitHubActivityPayload | null>(null);
   const [leetcode, setLeetcode] = useState<LeetCodeActivityPayload | null>(null);
   const [loadingGithub, setLoadingGithub] = useState(true);
@@ -169,9 +170,9 @@ export const DeveloperActivity = () => {
 
       <div className="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
         {/* GitHub Activity Card */}
-        <motion.article
+        <m.article
           {...cardMotion}
-          className="flex flex-col justify-between rounded-xl border border-[#2A0E61] bg-[#0c0622]/70 backdrop-blur-sm p-6 sm:p-7 shadow-lg hover:border-purple-500/70 transition-colors duration-300"
+          className="flex flex-col justify-between rounded-xl border border-[#2A0E61] bg-[#0c0622]/92 p-6 sm:p-7 shadow-lg hover:border-purple-500/70 transition-colors duration-300"
         >
           <div>
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -340,12 +341,12 @@ export const DeveloperActivity = () => {
               ? "Loading live GitHub profile data..."
               : `Live via GitHub public profile${formatCheckedTime(github?.checkedAt) ? ` · Checked ${formatCheckedTime(github?.checkedAt)}` : ""}`}
           </div>
-        </motion.article>
+        </m.article>
 
         {/* LeetCode Activity Card */}
-        <motion.article
+        <m.article
           {...cardMotion}
-          className="flex flex-col justify-between rounded-xl border border-[#2A0E61] bg-[#0c0622]/70 backdrop-blur-sm p-6 sm:p-7 shadow-lg hover:border-purple-500/70 transition-colors duration-300"
+          className="flex flex-col justify-between rounded-xl border border-[#2A0E61] bg-[#0c0622]/92 p-6 sm:p-7 shadow-lg hover:border-purple-500/70 transition-colors duration-300"
         >
           <div>
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -529,7 +530,7 @@ export const DeveloperActivity = () => {
               ? "Loading live LeetCode statistics..."
               : `Live via LeetCode public GraphQL${formatCheckedTime(leetcode?.checkedAt) ? ` · Checked ${formatCheckedTime(leetcode?.checkedAt)}` : ""}`}
           </div>
-        </motion.article>
+        </m.article>
       </div>
     </section>
   );

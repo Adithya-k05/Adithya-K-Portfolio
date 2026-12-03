@@ -129,7 +129,7 @@ export const OpenSource = () => {
         {OPEN_SOURCE.map((item) => (
           <article
             key={item.pullRequestUrl}
-            className="relative overflow-hidden rounded-xl shadow-lg border border-[#2A0E61] bg-[#0c0622]/70 backdrop-blur-sm p-6 md:p-8 hover:border-purple-500/70 transition-all duration-300"
+            className="relative overflow-hidden rounded-xl shadow-lg border border-[#2A0E61] bg-[#0c0622]/92 p-6 md:p-8 hover:border-purple-500/70 transition-colors duration-300"
           >
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
               <div className="flex flex-wrap items-center gap-2.5">
