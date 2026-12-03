@@ -136,6 +136,7 @@ export const FOOTER_DATA: readonly FooterColumn[] = [
       { name: "Projects", icon: null, link: "#projects" },
       { name: "Open Source", icon: null, link: "#open-source" },
       { name: "Developer Activity", icon: null, link: "#activity" },
+      { name: "Let's Connect", icon: null, link: "#contact" },
     ],
   },
   {
@@ -161,6 +162,7 @@ export const NAV_LINKS = [
   { title: "About me", link: "#about-me" },
   { title: "Skills", link: "#skills" },
   { title: "Projects", link: "#projects" },
+  { title: "Contact", link: "#contact" },
 ] as const;
 
 export const LINKS = {
