@@ -167,11 +167,28 @@ export const LINKS = {
 
 export const OPEN_SOURCE = [
   {
+    organization: "Elastic",
     repository: "Elasticsearch",
+    prNumber: 167827,
     contribution: "Implement mutateInstance in CloseIndexResponseTests",
+    targetFile:
+      "server/src/test/java/org/elasticsearch/action/admin/indices/close/CloseIndexResponseTests.java",
     description:
-      "Contributed randomized mutation testing improvements to strengthen equality and hash code test coverage while preserving valid acknowledgement states.",
+      "Implemented randomized mutation testing in CloseIndexResponseTests.mutateInstance to strengthen equality and hashCode test coverage while mutating acknowledged and shardsAcknowledged across valid acknowledgement-state combinations.",
+    highlights: [
+      "Mutates acknowledged and shardsAcknowledged fields using randomized transitions (randomBoolean())",
+      "Preserves valid CloseIndexResponse acknowledgement-state invariants and existing indices",
+      "Strengthens automated equals() and hashCode() contract verification across test instances",
+    ],
     pullRequestUrl: "https://github.com/elastic/elasticsearch/pull/167827",
-    technologies: ["Java", "Gradle", "Unit Testing", "Git"],
+    technologies: [
+      "Java",
+      "Randomized Testing",
+      "Equality & HashCode",
+      "Gradle",
+      "Git",
+      "GitHub",
+      "Open-Source Collaboration",
+    ],
   },
 ] as const;
