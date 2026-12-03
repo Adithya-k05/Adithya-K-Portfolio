@@ -9,17 +9,22 @@ Personal software developer portfolio built with Next.js, React, TypeScript, Tai
 - **Security Showcase**: Interactive hover padlock highlight paired with security-by-design messaging.
 - **Featured Project & Architecture**: Expandable overview, verified Spring Security & ThreatDetector architecture diagram, and keyboard-accessible screenshot preview modal for *API Defense Intelligence*.
 - **Open Source & Live Developer Activity**: Real-time cached GitHub PR status for Elasticsearch PR [#167827](https://github.com/elastic/elasticsearch/pull/167827), plus live GitHub contribution heatmap and LeetCode problem-solving statistics.
-- **3D Starfield**: Continuous WebGL starfield rendered via Three.js and React Three Fiber.
+- **Let's Connect, Resume Preview & Scroll Progress**: Accessible contact section with validated `mailto:` draft flow, modal PDF resume preview (`Escape` / focus trap / fallback), and throttled top scroll progress bar.
+- **Adaptive 3D Starfield**: Lightweight WebGL starfield rendered via Three.js with DPR/FPS throttling, automatic tab/modal pausing, and reduced-motion support.
 
 ## Environment Configuration (Optional)
 
-Server API routes (`/api/github/pr`, `/api/activity/github`, `/api/activity/leetcode`) work without credentials and cache responses cleanly. To raise GitHub API rate limits on a server deployment, copy `.env.example` to `.env.local` and set:
+Server API routes (`/api/github/pr`, `/api/activity/github`, `/api/activity/leetcode`) work without credentials and cache responses cleanly. To raise GitHub API rate limits on a server deployment, copy `.env.example` to `.env.local` (or configure `GITHUB_TOKEN` in Vercel Project Settings -> Environment Variables) and set:
 
-\`\`\`env
+```env
 GITHUB_TOKEN=your_read_only_token
-\`\`\`
+```
 
 Never expose `GITHUB_TOKEN` to client components or commit `.env.local`.
+
+## Deployment (Vercel)
+
+Configured for standard Next.js deployment on Vercel (`npm ci` / `npm install`, `next build`, production branch `main`, Node.js `>=20.9.0`). API routes (`/api/github/pr`, `/api/activity/github`, `/api/activity/leetcode`) run as serverless functions with CDN `s-maxage` caching (`no-store` on transient upstream errors).
 
 ## Development & Validation
 

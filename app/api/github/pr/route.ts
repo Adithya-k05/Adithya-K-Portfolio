@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 
 import { fetchGitHubJson } from "@/lib/github";
 
+export const maxDuration = 10;
+
 type GitHubPullResponse = {
   state: "open" | "closed";
   merged?: boolean;

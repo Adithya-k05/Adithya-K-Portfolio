@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 
+export const maxDuration = 10;
+
 type DifficultyStat = {
   difficulty: "All" | "Easy" | "Medium" | "Hard";
   count: number;
