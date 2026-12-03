@@ -1,30 +1,27 @@
 import type { Metadata } from "next";
 
 export const siteConfig: Metadata = {
-  title: "Adithya K | Software Developer Portfolio",
+  title: "Adithya K | Software Developer",
   description:
-    "Computer Science Engineering undergraduate focused on Java, Spring Boot, backend development, secure APIs, and AI-assisted software development. Explore my projects, technical skills, and open-source contributions.",
+    "Computer Science Engineering undergraduate graduating in 2027, focused on software development, backend and full-stack engineering, secure applications, REST APIs, AI-assisted development, and open-source contributions.",
   keywords: [
     "Adithya K",
     "Software Developer",
+    "Full-Stack Development",
+    "Backend Development",
+    "Secure Applications",
+    "REST APIs",
     "Java",
     "Spring Boot",
-    "Spring MVC",
     "Spring Security",
-    "Spring Data JPA",
-    "Hibernate",
-    "REST APIs",
     "React.js",
-    "JavaScript",
+    "TypeScript",
     "Python",
-    "MySQL",
     "PostgreSQL",
-    "Oracle",
-    "SQL",
     "Spring AI",
     "Ollama",
     "Docker",
-    "Personal Portfolio",
+    "Open Source",
   ] as Array<string>,
   authors: {
     name: "Adithya K",
@@ -40,8 +37,8 @@ export const siteConfig: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    title: "Adithya K | Software Developer Portfolio",
+    title: "Adithya K | Software Developer",
     description:
-      "Computer Science Engineering undergraduate focused on Java, Spring Boot, backend development, secure APIs, and AI-assisted software development. Explore my projects, technical skills, and open-source contributions.",
+      "Computer Science Engineering undergraduate graduating in 2027, focused on software development, secure applications, AI-powered technologies, and open-source contributions.",
   },
 } as const;
