@@ -66,6 +66,11 @@ export type ProjectItem = {
   techStack?: readonly string[];
   image: string;
   link?: string;
+  problem?: string;
+  solution?: string;
+  contributions?: readonly string[];
+  features?: readonly string[];
+  hasArchitecture?: boolean;
 };
 
 export const PROJECTS: readonly ProjectItem[] = [
@@ -89,6 +94,24 @@ export const PROJECTS: readonly ProjectItem[] = [
     ],
     image: "/projects/project-1.png",
     link: "https://github.com/Adithya-k05/API-Defense-Intelligence",
+    problem:
+      "Modern APIs require protection against unauthorized access, excessive requests and malicious inputs. Security monitoring is important for identifying suspicious activity and understanding potential threats.",
+    solution:
+      "Implements a stateless Spring Security filter chain combining per-IP sliding-window rate limiting (429), query-string rule and AI threat inspection (403), and dual X-API-KEY + Bearer JWT validation (401). Threat events and AI analyses persist in PostgreSQL and surface in a web monitoring dashboard.",
+    contributions: [
+      "Adapted and configured an existing AI-powered API security application for local execution.",
+      "Analyzed security middleware supporting JWT authentication, API key validation, rate limiting, SQL injection and XSS detection.",
+      "Explored layered REST API architecture, PostgreSQL-based threat logging, AI-assisted threat analysis using Spring AI and Ollama, and frontend monitoring dashboards.",
+    ],
+    features: [
+      "Stateless Spring Security chain with RateLimitFilter (100 req/min per IP), SecurityFilter, and JwtAuthenticationFilter",
+      "Dual credential protection via X-API-KEY validation and Bearer JWT verification (with /auth/register and /auth/login public)",
+      "Hybrid ThreatDetector: fast rule-based SQL injection and XSS checks first, escalating clean inputs to Spring AI + Ollama (llama3)",
+      "PostgreSQL persistence across app_users, threat_log, and ai_analysis_log tables via Spring Data JPA",
+      "REST endpoints for scanning (/api/scan), threat telemetry (/threat/stats, /threat/logs), and manual AI inspection (/ai/analyze)",
+      "Frontend monitoring dashboard (frontend/index.html) with JWT login, category filtering, log deletion, and 30s auto-refresh",
+    ],
+    hasArchitecture: true,
   },
 ] as const;
 
