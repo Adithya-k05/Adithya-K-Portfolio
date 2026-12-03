@@ -14,11 +14,11 @@ import type {
 import type { LeetCodeActivityPayload } from "@/app/api/activity/leetcode/route";
 
 const LEVEL_COLORS: Record<0 | 1 | 2 | 3 | 4, string> = {
-  0: "bg-[#150c33] border-[#2A0E61]/70",
-  1: "bg-[#4c1d95] border-[#6d28d9]/70",
-  2: "bg-[#6d28d9] border-[#8b5cf6]/80",
-  3: "bg-[#8b5cf6] border-[#a78bfa]",
-  4: "bg-[#22d3ee] border-[#67e8f9]",
+  0: "bg-[#0d0624]/85 border-[#2e1568]/60",
+  1: "bg-[#7c3aed] border-[#a78bfa] shadow-[0_0_6px_rgba(139,92,246,0.65)]",
+  2: "bg-[#a855f7] border-[#e9d5ff] shadow-[0_0_8px_rgba(168,85,247,0.8)]",
+  3: "bg-[#38bdf8] border-[#bae6fd] shadow-[0_0_8px_rgba(56,189,248,0.85)]",
+  4: "bg-[#22d3ee] border-[#cffafe] shadow-[0_0_10px_rgba(34,211,238,0.95)]",
 };
 
 function groupIntoWeeks(days: ContributionDay[]): Array<Array<ContributionDay | null>> {
@@ -250,10 +250,11 @@ export const DeveloperActivity = () => {
                 )}
 
                 <div className="mt-5 rounded-lg border border-[#7042f844] bg-[#06021a]/80 p-3.5">
-                  <div className="mb-2 flex items-center justify-between gap-2 text-xs">
+                  <div className="mb-2.5 flex items-center justify-between gap-2 text-xs">
                     <span className="font-medium text-gray-200">
                       Contribution Graph (Last 12 Months)
                     </span>
+
                     <div className="flex items-center gap-1 text-[10px] text-gray-400">
                       <span>Less</span>
                       {([0, 1, 2, 3, 4] as const).map((lvl) => (
@@ -273,20 +274,25 @@ export const DeveloperActivity = () => {
                       role="img"
                       aria-label={`GitHub contribution heatmap showing ${github.totalContributions ?? 0} verified contributions in the last year across ${github.days.length} days`}
                     >
-                      <div className="inline-flex gap-[2px] min-w-max">
+                      <div
+                        className="grid w-full min-w-[380px] sm:min-w-0 gap-[2px]"
+                        style={{
+                          gridTemplateColumns: `repeat(${weeks.length}, minmax(0, 1fr))`,
+                        }}
+                      >
                         {weeks.map((week, wIdx) => (
-                          <div key={wIdx} className="flex flex-col gap-[2px]">
+                          <div key={wIdx} className="grid grid-rows-7 gap-[2px]">
                             {week.map((day, dIdx) =>
                               day ? (
                                 <span
                                   key={day.date}
                                   title={day.label}
-                                  className={`h-[8px] w-[8px] rounded-[2px] border ${LEVEL_COLORS[day.level]}`}
+                                  className={`aspect-square w-full rounded-[2px] border ${LEVEL_COLORS[day.level]}`}
                                 />
                               ) : (
                                 <span
                                   key={`empty-${wIdx}-${dIdx}`}
-                                  className="h-[8px] w-[8px]"
+                                  className="aspect-square w-full"
                                   aria-hidden="true"
                                 />
                               )
