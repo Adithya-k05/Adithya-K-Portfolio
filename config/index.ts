@@ -30,6 +30,13 @@ export const siteConfig: Metadata = {
     name: "Adithya K",
     url: "https://github.com/Adithya-k05",
   },
+  icons: {
+    icon: [
+      { url: "/ak-logo.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "32x32" },
+    ],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   openGraph: {
     type: "website",
     locale: "en_US",

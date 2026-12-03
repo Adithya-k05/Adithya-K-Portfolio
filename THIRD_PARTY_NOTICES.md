@@ -32,7 +32,7 @@ To avoid redistributing trademark-restricted or unverified third-party logo file
 All inherited template media files lacking upstream provenance were replaced with original assets authored for this repository:
 
 - **Hero Illustration**: `public/hero-bg.svg` (original dark-purple space & programming glassmorphic grid SVG; replaces upstream SVG that embedded third-party marks).
-- **Branding & Lock Icons**: `public/logo.png`, `public/lock-top.png`, `public/lock-main.png`, `app/favicon.ico`, `app/icon1.png`, `app/icon2.png`, `app/apple-icon.png` (original PNG/ICO assets rendered from self-authored SVGs).
+- **Branding & Lock Icons**: `public/ak-logo.svg`, `public/lock-top.png`, `public/lock-main.png`, `app/favicon.ico`, `app/icon.svg`, `app/icon1.png`, `app/icon2.png`, `app/apple-icon.png` (original SVG/PNG/ICO assets authored for this repository).
 - **Background Videos**: `public/videos/blackhole.webm`, `public/videos/skills-bg.webm`, `public/videos/encryption-bg.webm` (original procedural HTML5 Canvas space animations recorded cleanly to WebM).
 - **First-Party Assets**: `public/projects/project-1.png` (project screenshot by Adithya K) and `public/Adithya_K_General_Resume_V9.pdf` (public-safe resume).
 

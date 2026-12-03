@@ -15,17 +15,20 @@ export const Navbar = () => {
         {/* Logo + Name */}
         <Link
           href="#about-me"
-          className="flex items-center"
+          className="flex items-center gap-2.5 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-400"
         >
           <Image
-            src="/logo.png"
-            alt="Logo"
-            width={70}
-            height={70}
+            src="/ak-logo.svg"
+            alt="Adithya K monogram logo"
+            width={40}
+            height={40}
             draggable={false}
-            className="cursor-pointer"
+            priority
+            className="h-10 w-10 cursor-pointer select-none"
           />
-          <div className="hidden md:flex md:selffont-bold ml-[10px] text-gray-300">Adithya K</div>
+          <span className="hidden md:inline-block font-semibold tracking-tight text-gray-200">
+            Adithya K
+          </span>
         </Link>
 
         {/* Web Navbar */}
@@ -70,17 +73,23 @@ export const Navbar = () => {
 
         {/* Hamburger Menu */}
         <button
-          className="md:hidden text-white focus:outline-none text-4xl"
+          type="button"
+          className="md:hidden text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-400 rounded-md p-1 text-3xl leading-none"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           aria-label="Toggle navigation menu"
+          aria-expanded={isMobileMenuOpen}
+          aria-controls="mobile-nav-menu"
         >
-          ☰
+          {isMobileMenuOpen ? "✕" : "☰"}
         </button>
       </div>
 
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
-        <div className="absolute top-[65px] left-0 w-full bg-[#030014] p-5 flex flex-col items-center text-gray-300 md:hidden">
+        <div
+          id="mobile-nav-menu"
+          className="absolute top-[65px] left-0 w-full bg-[#030014]/95 backdrop-blur-md border-b border-[#2A0E61] p-5 flex flex-col items-center text-gray-300 md:hidden"
+        >
           {/* Links */}
           <div className="flex flex-col items-center gap-4">
             {NAV_LINKS.map((link) => (
